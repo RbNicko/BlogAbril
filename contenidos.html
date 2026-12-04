@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contenidos | Aula en la Red</title>
+  <link rel="stylesheet" href="Contenidos.css">
+  <link rel="stylesheet" href="BackToTop.css">
+  <script src="Infografia.js" defer></script>
+  <script src="Reflexiones.js" defer></script>
+  <script src="BackToTop.js" defer></script>
+</head>
+<body>
+  <a class="home-return" href="index.html" aria-label="Volver a la página principal">
+    <span class="home-return__action" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <path d="m15 18-6-6 6-6"></path>
+      </svg>
+      <span>Volver</span>
+    </span>
+    <img
+      class="home-return__logo"
+      src="Content/Apartadp%201_%20inicio%20Nombre%20del%20blog%20y%20frase,%20imagen/favicon%20(1).png"
+      alt=""
+    >
+  </a>
+  <main class="content-rows" aria-label="Contenedores de contenido">
+    <section class="content-row" aria-label="Contenedor 1"></section>
+    <section class="content-row content-row--gallery" aria-label="Repositorio de infografías">
+      <div class="infographic-gallery" role="region" aria-label="Galería de infografías">
+        <div class="gallery-zones" aria-hidden="true">
+          <div class="gallery-zone gallery-zone--left"></div>
+          <div class="gallery-zone gallery-zone--safe"></div>
+          <div class="gallery-zone gallery-zone--right"></div>
+        </div>
+        <button class="gallery-card" type="button" data-offset="-1" aria-label="Mostrar infografía anterior">
+          <img src="Content/Apartado%203%20Nuestro%20blog(%20el%20contenido)/Infografias/IMG-20261128-WA0126.jpg" alt="Infografía sobre salud mental en las empresas">
+        </button>
+        <button class="gallery-card" type="button" data-offset="0" aria-label="Infografía actual">
+          <img src="Content/Apartado%203%20Nuestro%20blog(%20el%20contenido)/Infografias/IMG-20261128-WA0124.jpg" alt="Infografía sobre gestión del tiempo">
+        </button>
+        <button class="gallery-card" type="button" data-offset="1" aria-label="Mostrar infografía siguiente">
+          <img src="Content/Apartado%203%20Nuestro%20blog(%20el%20contenido)/Infografias/IMG-20261128-WA0125.jpg" alt="Infografía sobre bienestar y desarrollo en el trabajo">
+        </button>
+      </div>
+    </section>
+    <section class="content-row content-row--reflections" aria-label="Reflexiones">
+      <article class="reflection-slide" role="group" aria-roledescription="diapositiva" aria-live="polite">
+        <h2 class="reflection-title"></h2>
+        <div class="reflection-content">
+          <img class="reflection-image" src="" alt="">
+          <div class="reflection-copy"></div>
+        </div>
+      </article>
+      <button class="reflection-arrow reflection-arrow--previous" type="button" aria-label="Diapositiva anterior" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m15 18-6-6 6-6"></path>
+        </svg>
+      </button>
+      <button class="reflection-arrow reflection-arrow--next" type="button" aria-label="Diapositiva siguiente" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m9 18 6-6-6-6"></path>
+        </svg>
+      </button>
+    </section>
+    <section class="content-row" aria-label="Contenedor 4"></section>
+  </main>
+  <div class="page-dim" aria-hidden="true"></div>
+</body>
+</html>
