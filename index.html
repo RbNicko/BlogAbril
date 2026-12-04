@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi página</title>
+  <link rel="stylesheet" href="Style.css">
+  <script src="Script.js" defer></script>
+</head>
+<body>
+  <header class="top-line">
+    <h1 class="page-title">Aula en la Red 🐬</h1>
+    <span class="page-subtitle">Aprende, cuida y previene.</span>
+    <nav class="header-menus" aria-label="Navegación principal">
+      <button
+        class="theme-toggle"
+        type="button"
+        aria-label="Cambiar a modo oscuro"
+        aria-pressed="false"
+      >
+        <span class="theme-toggle-thumb" aria-hidden="true">
+          <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" focusable="false">
+            <circle cx="12" cy="12" r="3.5"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+          </svg>
+          <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" focusable="false">
+            <path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"></path>
+          </svg>
+        </span>
+      </button>
+      <div class="header-menu">
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="about-menu"
+        >
+          Sobre nosotros
+          <svg class="menu-arrow" aria-hidden="true" viewBox="0 0 16 16" focusable="false">
+            <path d="m3.5 6 4.5 4.5L12.5 6"></path>
+          </svg>
+        </button>
+        <div class="dropdown-menu" id="about-menu" hidden>
+          <ul class="dropdown-options">
+            <li>Integrantes</li>
+            <li>Contactos</li>
+          </ul>
+        </div>
+      </div>
+      <div class="header-menu">
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="content-menu"
+        >
+          Contenidos
+          <svg class="menu-arrow" aria-hidden="true" viewBox="0 0 16 16" focusable="false">
+            <path d="m3.5 6 4.5 4.5L12.5 6"></path>
+          </svg>
+        </button>
+        <div class="dropdown-menu dropdown-menu--empty" id="content-menu" hidden></div>
+      </div>
+    </nav>
+    <img
+      class="brand-image"
+      src="Content/Apartadp%201_%20inicio%20Nombre%20del%20blog%20y%20frase,%20imagen/favicon%20(1).png"
+      alt="Logo de Aula en la Red"
+    >
+  </header>
+  <div class="pre-carousel-container">
+    <article class="feature-card feature-card--about" aria-label="Sobre nosotros">
+      <section class="about-section">
+        <h2>¿Quiénes somos?</h2>
+        <p>Somos un equipo de estudiantes de la UGMEX interesados en promover la salud mental, la seguridad y la higiene en los espacios laborales.</p>
+      </section>
+      <section class="about-section">
+        <h2>¿Por qué creamos este blog?</h2>
+        <p>Creamos este espacio con la finalidad de compartir información útil y accesible que ayude a las personas a conocer la importancia de cuidar su salud mental y física dentro del ámbito laboral.</p>
+      </section>
+      <section class="about-section">
+        <h2>¿Cuál es nuestro propósito?</h2>
+        <p>Promover una cultura de prevención, autocuidado y bienestar mediante materiales educativos, videos, manuales y recursos informativos.</p>
+      </section>
+    </article>
+    <article class="feature-card feature-card--content" aria-label="Contenido">
+      <h2>Contenido</h2>
+      <p>Aquí encontrarás recursos interactivos y audiovisuales que te ayudarán a comprender cómo cuidar tu salud y bienestar en el entorno laboral.</p>
+      <button class="content-card-cta" type="button">
+        <span class="content-card-cta-label">Ver más</span>
+        <span class="content-card-cta-icon" aria-hidden="true">
+          <svg viewBox="0 0 16 16" focusable="false">
+            <path d="M3 8h10m-4-4 4 4-4 4"></path>
+          </svg>
+        </span>
+      </button>
+    </article>
+    <article class="feature-card" aria-label="Tarjeta 3"></article>
+  </div>
+  <main class="content-carrousel" aria-label="Contenido deslizable" tabindex="0">
+    <section class="carousel-slide" aria-label="Diapositiva 1"></section>
+    <section class="carousel-slide" aria-label="Diapositiva 2"></section>
+  </main>
+  <nav class="carousel-pagination" aria-label="Navegación del carrusel">
+  </nav>
+</body>
+</html>
