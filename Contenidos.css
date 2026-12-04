@@ -113,6 +113,299 @@ body.is-image-focused .page-dim {
   border: 1px solid #000000;
 }
 
+.content-row--comic-cover {
+  position: relative;
+  overflow: hidden;
+  background-color: #ffffff;
+}
+
+.comic-cover-link {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: min(88%, 1200px);
+  height: 88%;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  border: 0;
+  border-radius: 0;
+  appearance: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.comic-cover-link:focus-visible {
+  outline: 3px solid #2f4156;
+  outline-offset: 3px;
+}
+
+.document-viewer {
+  position: fixed;
+  inset: 0;
+  width: min(85vw, 8.5in, 68vh);
+  aspect-ratio: 8.5 / 11;
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+}
+
+.document-viewer::backdrop {
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.document-viewer__sheet {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.document-viewer__page {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 360ms ease;
+}
+
+.document-viewer__page.is-active {
+  opacity: 1;
+}
+
+.document-viewer__panel-stack {
+  position: absolute;
+  inset: 4% 7%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease;
+}
+
+.document-viewer__panel-stack.is-active {
+  opacity: 1;
+}
+
+.document-viewer__panel-stack--page-two {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  gap: 1%;
+}
+
+.document-viewer__panel-stack--page-six {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  gap: 1%;
+}
+
+.document-viewer__panel-row {
+  display: grid;
+  grid-template-columns: 238fr 176fr;
+  align-items: start;
+  gap: 1.5%;
+}
+
+.document-viewer__panel-row--page-six {
+  grid-template-columns: 217fr 197fr;
+}
+
+.document-viewer__comic-panel {
+  display: block;
+  width: 100%;
+  height: auto;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.document-viewer__comic-panel.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.document-viewer__comic-panel.is-entering-from-left,
+.document-viewer__comic-panel.is-entering-from-right,
+.document-viewer__comic-panel.is-entering-from-top,
+.document-viewer__comic-panel.is-entering-from-bottom,
+.document-viewer__comic-panel.is-entering-zoom,
+.document-viewer__comic-panel.is-entering-pop {
+  visibility: visible;
+  will-change: transform, opacity;
+}
+
+.document-viewer__comic-panel.is-entering-from-left {
+  animation:
+    comic-panel-slide-from-left 900ms cubic-bezier(0.4, 0, 0.6, 1) both,
+    comic-panel-reveal 900ms linear both;
+}
+
+.document-viewer__comic-panel.is-entering-from-right {
+  animation:
+    comic-panel-slide-from-right 900ms cubic-bezier(0.4, 0, 0.6, 1) both,
+    comic-panel-reveal 900ms linear both;
+}
+
+.document-viewer__comic-panel.is-entering-from-top {
+  animation:
+    comic-panel-slide-from-top 900ms cubic-bezier(0.4, 0, 0.6, 1) both,
+    comic-panel-reveal 900ms linear both;
+}
+
+.document-viewer__comic-panel.is-entering-from-bottom {
+  animation:
+    comic-panel-slide-from-bottom 900ms cubic-bezier(0.4, 0, 0.6, 1) both,
+    comic-panel-reveal 900ms linear both;
+}
+
+.document-viewer__comic-panel.is-entering-zoom {
+  animation:
+    comic-panel-zoom-in 900ms cubic-bezier(0.4, 0, 0.6, 1) both,
+    comic-panel-reveal 900ms linear both;
+}
+
+.document-viewer__comic-panel.is-entering-pop {
+  animation:
+    comic-panel-pop-in 900ms cubic-bezier(0.34, 1.56, 0.64, 1) both,
+    comic-panel-reveal 900ms linear both;
+}
+
+@keyframes comic-panel-slide-from-left {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes comic-panel-slide-from-right {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes comic-panel-slide-from-top {
+  from {
+    transform: translateY(-100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes comic-panel-slide-from-bottom {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes comic-panel-zoom-in {
+  from {
+    transform: scale(0.55);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes comic-panel-pop-in {
+  0% {
+    transform: scale(0.72);
+  }
+
+  70% {
+    transform: scale(1.04);
+  }
+
+  86% {
+    transform: scale(0.98);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes comic-panel-reveal {
+  0% {
+    opacity: 0;
+  }
+
+  60% {
+    opacity: 0.04;
+  }
+
+  78% {
+    opacity: 0.18;
+  }
+
+  90% {
+    opacity: 0.58;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+.document-viewer__sheet:focus-visible {
+  outline: 3px solid #8bb9ff;
+  outline-offset: 3px;
+}
+
+.comic-cover {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+  height: 100%;
+  padding: 24px clamp(24px, 4vw, 56px);
+}
+
+.comic-cover__title,
+.comic-cover__character {
+  display: block;
+  justify-self: center;
+  width: min(100%, 480px);
+  height: auto;
+  object-fit: contain;
+}
+
+.comic-cover__character {
+  max-height: 460px;
+}
+
 .content-row--gallery {
   position: relative;
   overflow: hidden;
@@ -382,7 +675,20 @@ body.is-image-focused .gallery-card[data-offset="0"] {
   .reflection-arrow,
   .home-return,
   .home-return__logo,
-  .home-return__action {
+  .home-return__action,
+  .document-viewer__page,
+  .document-viewer__panel-stack {
     transition: none;
+  }
+
+  .document-viewer__comic-panel.is-entering-from-left,
+  .document-viewer__comic-panel.is-entering-from-right,
+  .document-viewer__comic-panel.is-entering-from-top,
+  .document-viewer__comic-panel.is-entering-from-bottom,
+  .document-viewer__comic-panel.is-entering-zoom,
+  .document-viewer__comic-panel.is-entering-pop {
+    animation: none;
+    transform: none;
+    opacity: 1;
   }
 }
