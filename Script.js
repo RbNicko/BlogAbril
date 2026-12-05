@@ -82,3 +82,34 @@ themeToggle.addEventListener("click", () => {
   );
   closeMenus();
 });
+
+const featureCards = Array.from(
+  document.querySelectorAll(".pre-carousel-container .feature-card")
+).filter((card) => card.textContent.trim() || card.querySelector("img, a, button"));
+const featureCarouselControls = document.querySelector(".feature-carousel-controls");
+const featureCarouselPrevious = document.querySelector(
+  ".feature-carousel-arrow--previous"
+);
+const featureCarouselNext = document.querySelector(".feature-carousel-arrow--next");
+const mobileFeatureCarousel = window.matchMedia("(max-width: 600px)");
+let activeFeatureCard = 0;
+
+function updateFeatureCarousel() {
+  const isMobile = mobileFeatureCarousel.matches;
+
+  featureCards.forEach((card, index) => {
+    card.hidden = isMobile && index !== activeFeatureCard;
+  });
+  featureCarouselControls.hidden = !isMobile || featureCards.length < 2;
+}
+
+function changeFeatureCard(direction) {
+  activeFeatureCard =
+    (activeFeatureCard + direction + featureCards.length) % featureCards.length;
+  updateFeatureCarousel();
+}
+
+featureCarouselPrevious.addEventListener("click", () => changeFeatureCard(-1));
+featureCarouselNext.addEventListener("click", () => changeFeatureCard(1));
+mobileFeatureCarousel.addEventListener("change", updateFeatureCarousel);
+updateFeatureCarousel();

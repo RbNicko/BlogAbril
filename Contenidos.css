@@ -669,6 +669,80 @@ body.is-image-focused .gallery-card[data-offset="0"] {
   }
 }
 
+@media (max-width: 700px) {
+  .content-rows {
+    gap: 12px;
+    padding: 10px;
+  }
+
+  .content-row {
+    height: clamp(360px, 72vh, 560px);
+  }
+
+  .comic-cover-link {
+    width: 96%;
+    height: 94%;
+  }
+
+  .comic-cover {
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .comic-cover__title,
+  .comic-cover__character {
+    max-height: 100%;
+  }
+
+  .home-return {
+    top: 12px;
+    width: 52px;
+    height: 52px;
+  }
+
+  .home-return__logo {
+    top: 8px;
+    left: 8px;
+    width: 36px;
+    height: 36px;
+  }
+
+  .home-return:hover .home-return__logo,
+  .home-return:focus-visible .home-return__logo {
+    left: 96px;
+  }
+
+  .home-return:hover,
+  .home-return:focus-visible {
+    width: 144px;
+  }
+}
+
+@media (max-width: 420px) {
+  .reflection-slide {
+    padding: 16px 42px;
+  }
+
+  .reflection-image {
+    flex-basis: 150px;
+    height: 150px;
+    max-height: 150px;
+  }
+
+  .reflection-arrow {
+    width: 36px;
+    height: 36px;
+  }
+
+  .reflection-arrow--previous {
+    left: 4px;
+  }
+
+  .reflection-arrow--next {
+    right: 4px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .gallery-card,
   .gallery-card img,
