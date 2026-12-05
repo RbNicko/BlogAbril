@@ -4,12 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contenidos | Aula en la Red</title>
+  <link rel="stylesheet" href="OceanBackground.css">
   <link rel="stylesheet" href="Contenidos.css">
   <link rel="stylesheet" href="BackToTop.css">
   <script src="Infografia.js" defer></script>
   <script src="Reflexiones.js" defer></script>
   <script src="DocumentViewer.js" defer></script>
   <script src="VideoPlayer.js" defer></script>
+  <script src="ContentSectionIndicator.js" defer></script>
   <script src="BackToTop.js" defer></script>
 </head>
 <body>
@@ -26,8 +28,24 @@
       alt=""
     >
   </a>
+  <div class="section-indicator" role="status" aria-atomic="true">
+    <svg
+      class="section-indicator__shape"
+      viewBox="0 0 320 72"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M0 0h320c-19 0-26 9-31 23-8 24-15 42-38 47-4 1-7 2-12 2H81c-5 0-8-1-12-2-23-5-30-23-38-47C26 9 19 0 0 0Z"></path>
+    </svg>
+    <span class="section-indicator__label" data-current-section>Historieta</span>
+  </div>
   <main class="content-rows" aria-label="Contenedores de contenido">
-    <section class="content-row content-row--comic-cover" aria-label="Portada de la historieta">
+    <section
+      class="content-row content-row--comic-cover"
+      aria-label="Portada de la historieta"
+      data-section-name="Historieta"
+    >
       <button
         class="comic-cover-link"
         type="button"
@@ -47,7 +65,11 @@
         </div>
       </button>
     </section>
-    <section class="content-row content-row--gallery" aria-label="Repositorio de infografías">
+    <section
+      class="content-row content-row--gallery"
+      aria-label="Repositorio de infografías"
+      data-section-name="Infografía"
+    >
       <div class="infographic-gallery" role="region" aria-label="Galería de infografías">
         <div class="gallery-zones" aria-hidden="true">
           <div class="gallery-zone gallery-zone--left"></div>
@@ -65,7 +87,11 @@
         </button>
       </div>
     </section>
-    <section class="content-row content-row--reflections" aria-label="Reflexiones">
+    <section
+      class="content-row content-row--reflections"
+      aria-label="Reflexiones"
+      data-section-name="Reflexiones"
+    >
       <article class="reflection-slide" role="group" aria-roledescription="diapositiva" aria-live="polite">
         <h2 class="reflection-title"></h2>
         <div class="reflection-content">
@@ -87,6 +113,7 @@
     <section
       class="content-row content-row--video"
       aria-label="Video: ¿Qué es la Seguridad e Higiene Laboral?"
+      data-section-name="Videos"
     >
       <video
         class="content-video"

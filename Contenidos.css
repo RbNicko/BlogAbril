@@ -108,6 +108,56 @@ body.is-video-playing .back-to-top {
   stroke-width: 2;
 }
 
+.section-indicator {
+  position: fixed;
+  z-index: 15;
+  top: 0;
+  left: 50%;
+  display: grid;
+  width: min(320px, calc(100vw - 104px));
+  height: 72px;
+  place-items: center;
+  padding: 0 12px 10px;
+  transform: translateX(-50%);
+  color: #ffffff;
+  pointer-events: none;
+}
+
+.section-indicator__shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.2));
+}
+
+.section-indicator__shape path {
+  fill: #2f4156;
+  stroke: rgba(139, 185, 255, 0.42);
+  stroke-width: 1px;
+}
+
+.section-indicator__label {
+  position: relative;
+  padding-top: 5px;
+  font: 600 clamp(0.82rem, 3.2vw, 1rem) / 1 Arial, Helvetica, sans-serif;
+  letter-spacing: 0.035em;
+  text-align: center;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.24);
+}
+
+.section-indicator__label::after {
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  width: 28px;
+  height: 2px;
+  transform: translateX(-50%);
+  border-radius: 2px;
+  background: #8bb9ff;
+  content: "";
+}
+
 .content-rows {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -118,13 +168,13 @@ body.is-video-playing .back-to-top {
 .content-row {
   width: 100%;
   height: 600px;
-  border: 1px solid #000000;
+  border: 0;
 }
 
 .content-row--comic-cover {
   position: relative;
   overflow: hidden;
-  background-color: #ffffff;
+  background-color: transparent;
 }
 
 .comic-cover-link {
@@ -137,9 +187,9 @@ body.is-video-playing .back-to-top {
   padding: 0;
   transform: translate(-50%, -50%);
   border: 0;
-  border-radius: 0;
+  border-radius: 14px;
   appearance: none;
-  background: transparent;
+  background: #ffffff;
   color: inherit;
   cursor: pointer;
   text-decoration: none;
@@ -428,7 +478,7 @@ body.is-video-playing .back-to-top {
   display: grid;
   place-items: center;
   overflow: hidden;
-  background-color: #111111;
+  background-color: transparent;
 }
 
 .content-row--video.is-playing {
@@ -462,6 +512,7 @@ body.is-video-playing .back-to-top {
   gap: 18px;
   height: 100%;
   padding: 28px clamp(68px, 7vw, 100px) 32px;
+  background-color: rgba(235, 248, 253, 0.9);
   font-family: Arial, Helvetica, sans-serif;
 }
 

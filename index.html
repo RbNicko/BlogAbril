@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mi página</title>
+  <link rel="stylesheet" href="OceanBackground.css">
   <link rel="stylesheet" href="Style.css">
   <link rel="stylesheet" href="BackToTop.css">
   <script src="Script.js" defer></script>
@@ -49,20 +50,6 @@
           </ul>
         </div>
       </div>
-      <div class="header-menu">
-        <button
-          class="menu-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="content-menu"
-        >
-          Contenidos
-          <svg class="menu-arrow" aria-hidden="true" viewBox="0 0 16 16" focusable="false">
-            <path d="m3.5 6 4.5 4.5L12.5 6"></path>
-          </svg>
-        </button>
-        <div class="dropdown-menu dropdown-menu--empty" id="content-menu" hidden></div>
-      </div>
     </nav>
     <img
       class="brand-image"
@@ -97,7 +84,20 @@
         </span>
       </a>
     </article>
-    <article class="feature-card" aria-label="Tarjeta 3"></article>
+    <article
+      class="feature-card feature-card--content feature-card--resources"
+      aria-label="Recursos"
+    >
+      <h2>Recursos</h2>
+      <a class="content-card-cta" href="recursos.html">
+        <span class="content-card-cta-label">Ver más</span>
+        <span class="content-card-cta-icon" aria-hidden="true">
+          <svg viewBox="0 0 16 16" focusable="false">
+            <path d="M3 8h10m-4-4 4 4-4 4"></path>
+          </svg>
+        </span>
+      </a>
+    </article>
     <nav class="feature-carousel-controls" aria-label="Navegación de tarjetas" hidden>
       <button
         class="feature-carousel-arrow feature-carousel-arrow--previous"
@@ -120,8 +120,36 @@
     </nav>
   </div>
   <main class="content-carrousel" aria-label="Contenido deslizable" tabindex="0">
-    <section class="carousel-slide" aria-label="Diapositiva 1"></section>
-    <section class="carousel-slide" aria-label="Diapositiva 2"></section>
+    <section class="carousel-slide" aria-label="Fotografía 1 de 10">
+      <img src="Content/Apartado%204_galer%C3%ADa/IMG-20261113-WA0146.jpg" alt="Fotografía de la galería 1">
+    </section>
+    <section class="carousel-slide" aria-label="Fotografía 2 de 10">
+      <img src="Content/Apartado%204_galer%C3%ADa/IMG-20261113-WA0156.jpg" alt="Fotografía de la galería 2">
+    </section>
+    <section class="carousel-slide" aria-label="Fotografía 3 de 10">
+      <img src="Content/Apartado%204_galer%C3%ADa/IMG-20261113-WA0201.jpg" alt="Fotografía de la galería 3">
+    </section>
+    <section class="carousel-slide" aria-label="Fotografía 4 de 10">
+      <img src="Content/Apartado%204_galer%C3%ADa/IMG-20261113-WA0234.jpg" alt="Fotografía de la galería 4">
+    </section>
+    <section class="carousel-slide" aria-label="Fotografía 5 de 10">
+      <img src="Content/Apartado%204_galer%C3%ADa/IMG-20261113-WA0248.jpg" alt="Fotografía de la galería 5">
+    </section>
+    <section class="carousel-slide" aria-label="Fotografía 6 de 10">
+      <img src="Content/Apartado%204_galer%C3%ADa/IMG-20261113-WA0259.jpg" alt="Fotografía de la galería 6">
+    </section>
+    <section class="carousel-slide" aria-label="Fotografía 7 de 10">
+      <img src="Content/Apartado%204_galer%C3%ADa/IMG-20261113-WA0377.jpg" alt="Fotografía de la galería 7">
+    </section>
+    <section class="carousel-slide" aria-label="Fotografía 8 de 10">
+      <img src="Content/Apartado%204_galer%C3%ADa/IMG-20261113-WA0381.jpg" alt="Fotografía de la galería 8">
+    </section>
+    <section class="carousel-slide" aria-label="Fotografía 9 de 10">
+      <img src="Content/Apartado%204_galer%C3%ADa/IMG-20261125-WA0133.jpg" alt="Fotografía de la galería 9">
+    </section>
+    <section class="carousel-slide" aria-label="Fotografía 10 de 10">
+      <img src="Content/Apartado%204_galer%C3%ADa/IMG-20261126-WA0201.jpg" alt="Fotografía de la galería 10">
+    </section>
   </main>
   <nav class="carousel-pagination" aria-label="Navegación del carrusel">
   </nav>
