@@ -22,6 +22,14 @@ body.is-image-focused .page-dim {
   opacity: 1;
 }
 
+body.is-video-playing .page-dim {
+  opacity: 1;
+}
+
+body.is-video-playing .back-to-top {
+  z-index: 9;
+}
+
 .home-return {
   position: fixed;
   z-index: 5;
@@ -414,6 +422,38 @@ body.is-image-focused .page-dim {
 .content-row--reflections {
   position: relative;
   overflow: hidden;
+}
+
+.content-row--video {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background-color: #111111;
+}
+
+.content-row--video.is-playing {
+  position: relative;
+  z-index: 11;
+}
+
+.content-video {
+  display: block;
+  width: min(100%, 960px);
+  max-height: 90%;
+  aspect-ratio: 16 / 9;
+  background-color: #000000;
+  object-fit: contain;
+}
+
+.content-video__status {
+  margin: 12px;
+  color: #ffffff;
+  font: 14px/1.5 Arial, Helvetica, sans-serif;
+  text-align: center;
+}
+
+.content-video__status[hidden] {
+  display: none;
 }
 
 .reflection-slide {

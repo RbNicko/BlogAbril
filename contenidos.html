@@ -9,6 +9,7 @@
   <script src="Infografia.js" defer></script>
   <script src="Reflexiones.js" defer></script>
   <script src="DocumentViewer.js" defer></script>
+  <script src="VideoPlayer.js" defer></script>
   <script src="BackToTop.js" defer></script>
 </head>
 <body>
@@ -83,7 +84,27 @@
         </svg>
       </button>
     </section>
-    <section class="content-row" aria-label="Contenedor 4"></section>
+    <section
+      class="content-row content-row--video"
+      aria-label="Video: ¿Qué es la Seguridad e Higiene Laboral?"
+    >
+      <video
+        class="content-video"
+        controls
+        preload="metadata"
+        playsinline
+        aria-label="¿Qué es la Seguridad e Higiene Laboral?"
+      >
+        <source
+          src="Content/Apartado%203%20Nuestro%20blog(%20el%20contenido)/Videos/%C2%BFQu%C3%A9%20es%20la%20Seguridad%20e%20Higiene%20Laboral.mp4"
+          type="video/mp4"
+        >
+        Tu navegador no admite la reproducción de video HTML5.
+      </video>
+      <p class="content-video__status" role="status" hidden>
+        No se pudo cargar el video. Comprueba que el archivo esté disponible.
+      </p>
+    </section>
   </main>
   <div class="page-dim" aria-hidden="true"></div>
   <dialog class="document-viewer" aria-label="Visor de historieta en tamaño carta">
